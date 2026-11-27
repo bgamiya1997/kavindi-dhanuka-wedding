@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>කාවින්දි සහ ධනුක — සිංහල සාම්ප්‍රදායික මංගල ආරාධනා පත්‍රය | Kavindi & Dhanuka</title>
+
+  <!-- Classical Sinhala Serif & Heritage Serif Fonts Only (Zero Futuristic / Monospace Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            templeIvory: '#FBF6EC',
+            rawSilk: '#F3E8D2',
+            warmParchment: '#FAF3E3',
+            royalMaroon: '#5B0E14',
+            crimsonHeritage: '#7A1620',
+            templeBrass: '#C5933E',
+            antiqueGold: '#DFB970',
+            sandalwood: '#3E2723',
+            sandalwoodMuted: '#6D4C41',
+            lotusPink: '#B85D6F'
+          },
+          fontFamily: {
+            abhaya: ['"Abhaya Libre"', '"Noto Serif Sinhala"', 'serif'],
+            sinhala: ['"Noto Serif Sinhala"', '"Abhaya Libre"', 'serif'],
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --temple-ivory: #FBF6EC;
+      --raw-silk: #F3E8D2;
+      --warm-parchment: #FAF3E3;
+      --royal-maroon: #5B0E14;
+      --crimson-heritage: #7A1620;
+      --temple-brass: #C5933E;
+      --antique-gold: #DFB970;
+      --sandalwood: #3E2723;
+      --lotus-pink: #B85D6F;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--temple-ivory);
+      color: var(--sandalwood);
+      font-family: 'Noto Serif Sinhala', 'Abhaya Libre', serif;
+      overflow-x: hidden;
+    }
+
+    /* Woven Raw Silk & Handloom Parchment Texture */
+    .raw-silk-texture {
+      background-color: #FBF6EC;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(197, 147, 62, 0.035) 0px, rgba(197, 147, 62, 0.035) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(91, 14, 20, 0.025) 0px, rgba(91, 14, 20, 0.025) 1px, transparent 1px, transparent 4px),
+        radial-gradient(circle at 50% 0%, #FFFDF8 0%, #F4E7CE 100%);
+    }
+
+    .cover-silk-panel {
+      background-color: #FAF3E3;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(197, 147, 62, 0.04) 0px, rgba(197, 147, 62, 0.04) 1px, transparent 1px, transparent 6px),
+        radial-gradient(circle at center, #FFFDF7 0%, #F4E7CE 75%, #EAD6B3 100%);
+    }
+
+    /* Royal Curtain Parting Animation */
+    .curtain-left,
+    .curtain-right {
+      transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gate-opened .curtain-left {
+      transform: translateX(-103%);
+    }
+
+    .gate-opened .curtain-right {
+      transform: translateX(103%);
+    }
+
+    .gate-opened #gate-ceremonial-stage {
+      opacity: 0;
+      transform: scale(0.97);
+      transition: opacity 0.75s ease, transform 0.85s ease;
+    }
+
+    /* Subtle Ceremonial Floating & Lamp Flame */
+    @keyframes gentleBreeze {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes sesathSway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    @keyframes pahanaFlame {
+      0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.95; }
+      35% { transform: scale(1.12, 0.94) rotate(2deg); opacity: 1; }
+      70% { transform: scale(0.95, 1.08) rotate(-2deg); opacity: 0.92; }
+    }
+
+    .gentle-breeze {
+      animation: gentleBreeze 5s ease-in-out infinite;
+    }
+
+    .sesath-sway-left {
+      transform-origin: bottom center;
+      animation: sesathSway 6s ease-in-out infinite;
+    }
+
+    .sesath-sway-right {
+      transform-origin: bottom center;
+      animation: sesathSway 6s ease-in-out infinite reverse;
+    }
+
+    .lamp-flame {
+      transform-origin: bottom center;
+      animation: pahanaFlame 1.5s ease-in-out infinite;
+    }
+
+    .lamp-ignited .lamp-flame {
+      transform: scale(1.35);
+      filter: drop-shadow(0 0 8px #FFCC33);
+    }
+
+    /* Embossed Royal Maroon & Antique Brass Button */
+    .royal-brass-btn {
+      background: linear-gradient(180deg, #6E131B 0%, #5B0E14 60%, #44090E 100%);
+      border: 2px solid #C5933E;
+      box-shadow:
+        0 10px 26px rgba(91, 14, 20, 0.28),
+        inset 0 1px 0 rgba(223, 185, 112, 0.55),
+        0 0 0 3px rgba(197, 147, 62, 0.18);
+      transition: all 0.3s ease;
+    }
+
+    .royal-brass-btn:hover {
+      background: linear-gradient(180deg, #7A1620 0%, #631017 100%);
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 32px rgba(91, 14, 20, 0.36),
+        inset 0 1px 0 rgba(255, 236, 179, 0.7),
+        0 0 0 4px rgba(197, 147, 62, 0.28);
+    }
+
+    .royal-brass-btn:active {
+      transform: translateY(0px);
+    }
+
+    /* Traditional Framed Card (Pala Pethi & Brass Double Border) */
+    .heritage-card {
+      background: linear-gradient(180deg, #FFFDF9 0%, #F7EDD9 100%);
+      border: 1.5px solid #C5933E;
+      box-shadow:
+        0 14px 36px rgba(62, 39, 35, 0.08),
+        inset 0 0 0 5px #FBF6EC,
+        inset 0 0 0 6px rgba(197, 147, 62, 0.45);
+    }
+
+    /* Scroll Reveal */
+    .cultural-reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .cultural-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Music Equalizer */
+    @keyframes fluteWave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .music-active .bar-1 { animation: fluteWave 0.9s ease-in-out infinite; }
+    .music-active .bar-2 { animation: fluteWave 0.7s ease-in-out infinite 0.15s; }
+    .music-active .bar-3 { animation: fluteWave 1.0s ease-in-out infinite 0.3s; }
+    .music-active .bar-4 { animation: fluteWave 0.8s ease-in-out infinite 0.1s; }
+  </style>
+</head>
+<body class="raw-silk-texture text-sandalwood antialiased selection:bg-royalMaroon selection:text-templeIvory">
+
+  <!-- ===================================================================== -->
+  <!-- 1. AUTHENTIC SRI LANKAN TRADITIONAL OPENING GATE (ආරම්භක පිටුව)        -->
+  <!-- ===================================================================== -->
+  <section id="ceremonial-gate" class="fixed inset-0 z-50 h-[100dvh] w-full overflow-hidden flex items-center justify-center">
+    <!-- Left & Right Sunlit Raw-Silk Parchment Panels with Double Brass Seam -->
+    <div class="curtain-left absolute inset-y-0 left-0 w-1/2 cover-silk-panel border-r-2 border-templeBrass/60 z-0"></div>
+    <div class="curtain-right absolute inset-y-0 right-0 w-1/2 cover-silk-panel border-l-2 border-templeBrass/60 z-0"></div>
+
+    <!-- Floating Jasmine (සමන් පිච්ච / අරලිය) Petals Canvas -->
+    <canvas id="jasmine-canvas" class="absolute inset-0 w-full h-full z-10 pointer-events-none"></canvas>
+
+    <!-- Ornate Kandyan Liya Vela (ලියවැල) & Pala Pethi (පලාපෙති) Outer Frame -->
+    <div class="pointer-events-none absolute inset-2.5 sm:inset-5 border-2 border-templeBrass/75 rounded-2xl z-10">
+      <div class="absolute inset-1.5 border border-royalMaroon/35 rounded-xl"></div>
+
+      <!-- Top Left Liya Vela Corner -->
+      <svg class="absolute -top-1 -left-1 w-20 h-20 sm:w-28 sm:h-28 text-royalMaroon" viewBox="0 0 120 120" fill="none">
+        <path d="M6 114V24C6 14.059 14.059 6 24 6H114" stroke="#C5933E" stroke-width="3" />
+        <path d="M16 96V30C16 22.268 22.268 16 30 16H96" stroke="#5B0E14" stroke-width="1.5" />
+        <path d="M24 64C24 40 40 24 64 24C50 34 42 44 40 58C52 48 66 44 82 44C60 54 44 68 34 86C30 76 26 70 24 64Z" fill="#C5933E" fill-opacity="0.35" stroke="#5B0E14" stroke-width="1" />
+        <circle cx="26" cy="26" r="5" fill="#5B0E14" stroke="#C5933E" stroke-width="1.5" />
+      </svg>
+
+      <!-- Top Right Liya Vela Corner -->
+      <svg class="absolute -top-1 -right-1 w-20 h-20 sm:w-28 sm:h-28 text-royalMaroon scale-x-[-1]" viewBox="0 0 120 120" fill="none">
+        <path d="M6 114V24C6 14.059 14.059 6 24 6H114" stroke="#C5933E" stroke-width="3" />
+        <path d="M16 96V30C16 22.268 22.268 16 30 16H96" stroke="#5B0E14" stroke-width="1.5" />
+        <path d="M24 64C24 40 40 24 64 24C50 34 42 44 40 58C52 48 66 44 82 44C60 54 44 68 34 86C30 76 26 70 24 64Z" fill="#C5933E" fill-opacity="0.35" stroke="#5B0E14" stroke-width="1" />
+        <circle cx="26" cy="26" r="5" fill="#5B0E14" stroke="#C5933E" stroke-width="1.5" />
+      </svg>
+
+      <!-- Bottom Left Liya Vela Corner -->
+      <svg class="absolute -bottom-1 -left-1 w-20 h-20 sm:w-28 sm:h-28 text-royalMaroon scale-y-[-1]" viewBox="0 0 120 120" fill="none">
+        <path d="M6 114V24C6 14.059 14.059 6 24 6H114" stroke="#C5933E" stroke-width="3" />
+        <path d="M16 96V30C16 22.268 22.268 16 30 16H96" stroke="#5B0E14" stroke-width="1.5" />
+        <path d="M24 64C24 40 40 24 64 24C50 34 42 44 40 58C52 48 66 44 82 44C60 54 44 68 34 86C30 76 26 70 24 64Z" fill="#C5933E" fill-opacity="0.35" stroke="#5B0E14" stroke-width="1" />
+        <circle cx="26" cy="26" r="5" fill="#5B0E14" stroke="#C5933E" stroke-width="1.5" />
+      </svg>
+
+      <!-- Bottom Right Liya Vela Corner -->
+      <svg class="absolute -bottom-1 -right-1 w-20 h-20 sm:w-28 sm:h-28 text-royalMaroon scale-[-1]" viewBox="0 0 120 120" fill="none">
+        <path d="M6 114V24C6 14.059 14.059 6 24 6H114" stroke="#C5933E" stroke-width="3" />
+        <path d="M16 96V30C16 22.268 22.268 16 30 16H96" stroke="#5B0E14" stroke-width="1.5" />
+        <path d="M24 64C24 40 40 24 64 24C50 34 42 44 40 58C52 48 66 44 82 44C60 54 44 68 34 86C30 76 26 70 24 64Z" fill="#C5933E" fill-opacity="0.35" stroke="#5B0E14" stroke-width="1" />
+        <circle cx="26" cy="26" r="5" fill="#5B0E14" stroke="#C5933E" stroke-width="1.5" />
+      </svg>
+
+      <!-- Left Traditional Royal Sesath (සේසත) Emblem -->
+      <svg class="sesath-sway-left hidden sm:block absolute left-6 top-1/2 -translate-y-1/2 w-20 h-44" viewBox="0 0 80 180" fill="none">
+        <rect x="38" y="64" width="4" height="110" rx="2" fill="#8D5B24" />
+        <circle cx="40" cy="40" r="34" fill="#5B0E14" stroke="#C5933E" stroke-width="3" />
+        <circle cx="40" cy="40" r="25" fill="#FAF3E3" stroke="#C5933E" stroke-width="1.5" />
+        <circle cx="40" cy="40" r="15" fill="#C5933E" />
+        <circle cx="40" cy="40" r="6" fill="#5B0E14" />
+        <path d="M12 58L8 72M24 68L22 82M56 68L58 82M68 58L72 72" stroke="#C5933E" stroke-width="2" stroke-linecap="round" />
+      </svg>
+
+      <!-- Right Traditional Royal Sesath (සේසත) Emblem -->
+      <svg class="sesath-sway-right hidden sm:block absolute right-6 top-1/2 -translate-y-1/2 w-20 h-44" viewBox="0 0 80 180" fill="none">
+        <rect x="38" y="64" width="4" height="110" rx="2" fill="#8D5B24" />
+        <circle cx="40" cy="40" r="34" fill="#5B0E14" stroke="#C5933E" stroke-width="3" />
+        <circle cx="40" cy="40" r="25" fill="#FAF3E3" stroke="#C5933E" stroke-width="1.5" />
+        <circle cx="40" cy="40" r="15" fill="#C5933E" />
+        <circle cx="40" cy="40" r="6" fill="#5B0E14" />
+        <path d="M12 58L8 72M24 68L22 82M56 68L58 82M68 58L72 72" stroke="#C5933E" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </div>
+
+    <!-- Center Ceremonial Invitation Card Stage -->
+    <div id="gate-ceremonial-stage" class="relative z-20 w-full max-w-lg px-6 py-4 flex flex-col items-center text-center">
+
+      <!-- Classical Sinhala Auspicious Header -->
+      <p class="font-abhaya text-sm sm:text-base font-bold tracking-[0.14em] text-royalMaroon">
+        ॥ ආයුබෝවන් ॥
+      </p>
+      <p class="font-sinhala text-xs sm:text-sm text-sandalwoodMuted mt-0.5">
+        දෙපාර්ශවයේ දෙමාපිය ආශිර්වාදය ඇතිව
+      </p>
+
+      <!-- User's Exact Traditional Cultural Icon in Warm Kandyan Brass Medallion -->
+      <div
+        onclick="openCeremonialInvitation()"
+        role="button"
+        tabindex="0"
+        aria-label="Open Sinhala Traditional Wedding Invitation"
+        class="gentle-breeze group relative my-3 w-40 h-40 sm:w-48 sm:h-48 flex items-center justify-center cursor-pointer select-none"
+      >
+        <!-- Warm Gold Halo -->
+        <div class="absolute inset-1 rounded-full bg-antiqueGold/35 blur-xl"></div>
+
+        <!-- Traditional Pala Pethi Scalloped Brass Medallion Frame -->
+        <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-2 bg-gradient-to-b from-antiqueGold via-templeBrass to-[#8C6223] shadow-[0_14px_34px_rgba(91,14,20,0.25)] group-hover:scale-105 transition-transform duration-500">
+          <div class="w-full h-full rounded-full p-1 bg-templeIvory border-2 border-royalMaroon">
+            <div class="w-full h-full rounded-full overflow-hidden bg-[#FFFDF9] flex items-center justify-center">
+              <img
+                src="https://as1.ftcdn.net/v2/jpg/03/83/42/44/1000_F_383424454_4WUPDGfqULg9bQ0PtFuw6wgxdZfodBdX.jpg"
+                onerror="this.src='https://placehold.co/400x400/FAF3E3/5B0E14?text=%E0%B6%B8%E0%B6%82%E0%B6%9C%E0%B6%BD+%E0%B7%81%E0%B7%8A%E2%80%8D%E0%B6%BB%E0%B7%93'"
+                alt="ශ්‍රී ලාංකික සාම්ප්‍රදායික මංගල සංකේතය"
+                class="w-full h-full object-cover object-center mix-blend-multiply scale-105"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Couple Names in Classical Sinhala & Editorial Serif -->
+      <div>
+        <h1 class="font-abhaya text-4xl sm:text-5xl font-extrabold text-royalMaroon leading-tight">
+          කාවින්දි <span class="text-templeBrass font-normal">සහ</span> ධනුක
+        </h1>
+        <p class="font-editorial italic text-lg sm:text-xl font-semibold text-crimsonHeritage tracking-wide mt-0.5">
+          Kavindi &amp; Dhanuka
+        </p>
+        <div class="flex items-center justify-center gap-2.5 mt-1.5 text-xs sm:text-sm font-semibold text-sandalwood">
+          <span class="h-[1px] w-8 bg-templeBrass"></span>
+          <span>2026 නොවැම්බර් මස 20 වන සිකුරාදා &bull; මහනුවර</span>
+          <span class="h-[1px] w-8 bg-templeBrass"></span>
+        </div>
+      </div>
+
+      <!-- Personalized Guest Greeting Plaque (URL Driven) -->
+      <div class="mt-4 w-full max-w-sm rounded-2xl bg-[#FFFDF9]/95 border-2 border-templeBrass/80 px-5 py-3 shadow-[0_8px_24px_rgba(91,14,20,0.1)]">
+        <div class="flex items-center justify-between text-xs font-semibold text-crimsonHeritage">
+          <span>ගෞරවනීය ආරාධනයයි</span>
+          <span id="gate-guest-badge" class="px-2.5 py-0.5 rounded-full bg-rawSilk border border-templeBrass/60 text-[11px] font-bold text-royalMaroon">
+            අමුත්තන් 01
+          </span>
+        </div>
+        <p id="gate-guest-name" class="font-abhaya text-xl sm:text-2xl font-extrabold text-royalMaroon mt-0.5 truncate">
+          කසුන් අයියා (Kasun Aiya)
+        </p>
+      </div>
+
+      <!-- Traditional Brass Oil Lamp (පහන) Opening Button -->
+      <button
+        id="open-lamp-btn"
+        onclick="openCeremonialInvitation()"
+        class="royal-brass-btn mt-5 px-7 py-3.5 rounded-full text-templeIvory flex items-center justify-center gap-3.5 cursor-pointer focus:outline-none"
+      >
+        <!-- Glowing Brass Pahana Oil Lamp Icon -->
+        <svg id="gate-pahana-svg" class="w-7 h-7 shrink-0" viewBox="0 0 36 36" fill="none">
+          <path class="lamp-flame" d="M18 2.5C18 2.5 23 8 23 11.5C23 14.261 20.761 16.5 18 16.5C15.239 16.5 13 14.261 13 11.5C13 8 18 2.5 18 2.5Z" fill="#FFE082" />
+          <path class="lamp-flame" d="M18 6.5C18 6.5 20.4 9.5 20.4 11.3C20.4 12.625 19.325 13.7 18 13.7C16.675 13.7 15.6 12.625 15.6 11.3C15.6 9.5 18 6.5 18 6.5Z" fill="#FF6F00" />
+          <path d="M8.5 18H27.5L24 23H12L8.5 18Z" fill="#DFB970" />
+          <rect x="16" y="23" width="4" height="6.5" fill="#C5933E" />
+          <path d="M10.5 29.5H25.5L27.5 32.5H8.5L10.5 29.5Z" fill="#DFB970" />
+        </svg>
+        <div class="text-left leading-tight">
+          <span class="block font-abhaya text-base sm:text-lg font-bold text-antiqueGold">
+            පහන දල්වා ආරාධනය විවෘත කරන්න
+          </span>
+          <span class="block font-editorial italic text-xs text-templeIvory/90">
+            Light the Traditional Lamp &amp; Open Invitation
+          </span>
+        </div>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING TOP CONTROLS: HOST LINK GENERATOR (LEFT) & MUSIC (RIGHT)     -->
+  <!-- ===================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-40 pointer-events-none px-3 sm:px-7 py-3.5 flex items-center justify-between">
+    <!-- Hidden by default; revealed only when secret ?admin=kavindi2026 parameter is present -->
+    <button
+      id="host-link-btn"
+      onclick="openHostModal()"
+      class="hidden pointer-events-auto bg-royalMaroon text-antiqueGold border border-templeBrass px-4 py-2 rounded-full shadow-md items-center gap-2 text-xs font-semibold hover:bg-crimsonHeritage transition cursor-pointer"
+    >
+      <span class="w-2 h-2 rounded-full bg-antiqueGold"></span>
+      <span>ආරාධිත Link සාදන්න</span>
+    </button>
+
+    <button
+      id="music-toggle-btn"
+      onclick="toggleTraditionalMusic()"
+      aria-label="Toggle Traditional Music"
+      class="ml-auto pointer-events-auto bg-templeIvory/95 text-royalMaroon border border-templeBrass px-4 py-2 rounded-full shadow-md flex items-center gap-2.5 text-xs font-bold hover:bg-rawSilk transition cursor-pointer"
+    >
+      <span class="hidden sm:inline">මංගල සංගීතය</span>
+      <div id="music-bars" class="flex items-end gap-[2.5px] h-3.5">
+        <span class="bar-1 w-[2.5px] h-2.5 bg-royalMaroon origin-bottom"></span>
+        <span class="bar-2 w-[2.5px] h-3.5 bg-templeBrass origin-bottom"></span>
+        <span class="bar-3 w-[2.5px] h-2 bg-royalMaroon origin-bottom"></span>
+        <span class="bar-4 w-[2.5px] h-3 bg-templeBrass origin-bottom"></span>
+      </div>
+    </button>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN SRI LANKAN TRADITIONAL CULTURAL INVITATION CONTENT               -->
+  <!-- ===================================================================== -->
+  <main class="pb-28">
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO BANNER — TRADITIONAL PORUWA ARCH & COUNTDOWN (#invite)      -->
+    <!-- =================================================================== -->
+    <section id="invite" class="pt-20 sm:pt-24 pb-14 sm:pb-20 px-4 sm:px-8 max-w-6xl mx-auto">
+      <div class="heritage-card rounded-[2rem] overflow-hidden">
+
+        <!-- Traditional Maroon & Brass Auspicious Top Header Strip -->
+        <div class="bg-royalMaroon text-antiqueGold px-5 py-3 text-center border-b-2 border-templeBrass">
+          <p class="font-abhaya text-sm sm:text-base font-bold tracking-[0.14em]">
+            ॥ ශ්‍රී සුබ මංගලම් • දෙපාර්ශවයේ ආශිර්වාදය ඇතිව ॥
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left: Traditional Sri Lankan Wedding Arch & Couple Photography -->
+          <div class="lg:col-span-6 relative min-h-[390px] sm:min-h-[520px] bg-rawSilk">
+            <img
+              src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1200&q=85"
+              onerror="this.src='https://placehold.co/900x1100/F3E8D2/5B0E14?text=%E0%B6%9A%E0%B7%8F%E0%B7%80%E0%B7%92%E0%B6%B1%E0%B7%8A%E0%B6%AF%E0%B7%92+%E0%B7%83%E0%B7%84+%E0%B6%B0%E0%B6%B1%E0%B7%94%E0%B6%9A'"
+              alt="ශ්‍රී ලාංකික මංගල යුවළ"
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-royalMaroon/90 via-royalMaroon/20 to-transparent"></div>
+
+            <!-- Traditional Cultural Medallion Badge -->
+            <div class="absolute top-4 left-4 bg-templeIvory/95 border border-templeBrass px-3.5 py-1.5 rounded-full shadow flex items-center gap-2">
+              <img
+                src="https://as1.ftcdn.net/v2/jpg/03/83/42/44/1000_F_383424454_4WUPDGfqULg9bQ0PtFuw6wgxdZfodBdX.jpg"
+                onerror="this.style.display='none'"
+                alt="Cultural Emblem"
+                class="w-5 h-5 rounded-full object-cover mix-blend-multiply"
+              />
+              <span class="font-abhaya text-xs font-extrabold text-royalMaroon">මංගල ආරාධනාව</span>
+            </div>
+
+            <div class="absolute bottom-5 left-5 right-5 text-templeIvory">
+              <p class="font-editorial italic text-sm text-antiqueGold">
+                The Grand Kandyan Hotel &bull; Kandy, Sri Lanka
+              </p>
+              <p class="font-abhaya text-2xl sm:text-3xl font-bold mt-0.5">
+                2026 නොවැම්බර් මස 20 වන සිකුරාදා
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Classical Sinhala Blessing Verse & Personalized Guest Plaque -->
+          <div class="lg:col-span-6 p-6 sm:p-10 lg:p-12 flex flex-col justify-center text-center">
+
+            <!-- Nelum Mal (නෙළුම් මල) Lotus Ornament -->
+            <div class="flex items-center justify-center gap-3 mb-4">
+              <span class="h-[1px] w-14 bg-templeBrass"></span>
+              <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none">
+                <path d="M24 7C27.5 14 29 20 24 28C19 20 20.5 14 24 7Z" fill="#B85D6F" />
+                <path d="M14 14C19 17 22 22 21 29C15 26 12 21 14 14Z" fill="#DFB970" />
+                <path d="M34 14C29 17 26 22 27 29C33 26 36 21 34 14Z" fill="#DFB970" />
+                <path d="M8 22C14 22 18 25 20 31C13 31 9 28 8 22Z" fill="#5B0E14" fill-opacity="0.8" />
+                <path d="M40 22C34 22 30 25 28 31C35 31 39 28 40 22Z" fill="#5B0E14" fill-opacity="0.8" />
+                <path d="M12 34C18 33 30 33 36 34C31 37 17 37 12 34Z" fill="#C5933E" />
+              </svg>
+              <span class="h-[1px] w-14 bg-templeBrass"></span>
+            </div>
+
+            <h2 class="font-abhaya text-4xl sm:text-5xl font-extrabold text-royalMaroon leading-tight">
+              කාවින්දි <span class="text-templeBrass font-normal">සහ</span> ධනුක
+            </h2>
+            <p class="font-editorial italic text-xl sm:text-2xl font-semibold text-crimsonHeritage mt-0.5">
+              Kavindi &amp; Dhanuka
+            </p>
+
+            <!-- Personalized Guest Invitation Plaque -->
+            <div class="mt-6 rounded-2xl bg-rawSilk/90 border-2 border-templeBrass/70 px-5 py-4 shadow-inner">
+              <p class="text-xs font-bold text-crimsonHeritage">
+                ගරු ආරාධිත අමුත්තා &bull; Honored Guest
+              </p>
+              <p id="hero-guest-name" class="font-abhaya text-2xl sm:text-3xl font-extrabold text-royalMaroon mt-0.5">
+                කසුන් අයියා (Kasun Aiya)
+              </p>
+              <span id="hero-guest-count" class="inline-block mt-1.5 px-4 py-1 rounded-full bg-royalMaroon text-antiqueGold text-xs font-semibold">
+                ආරාධනය අමුත්තන් 01 සඳහායි &bull; Invitation for 1 Guest
+              </span>
+            </div>
+
+            <!-- Auspicious Sinhala Invitation Verse -->
+            <p class="font-sinhala text-sm sm:text-base text-sandalwood leading-relaxed mt-6">
+              දෙපාර්ශවයේ දෙමාපියන්ගේ ආශිර්වාදය ඇතිව සිදුවන අපගේ විවාහ මංගල උත්සවයට සහභාගී වී අප හට ආශිර්වාද කරන මෙන් ඔබට සාදරයෙන් හා ගෞරවයෙන් ආරාධනා කර සිටිමු.
+            </p>
+            <p class="font-editorial italic text-base text-sandalwoodMuted leading-relaxed mt-2">
+              Together with our beloved families, we cordially invite you to grace our traditional wedding ceremony and bestow your blessings upon us.
+            </p>
+
+            <!-- Traditional Brass-Bordered Countdown Boxes -->
+            <div class="mt-7 pt-6 border-t border-templeBrass/40">
+              <p class="text-xs font-bold text-crimsonHeritage mb-3">
+                සුබ මංගල නැකතට තවත් &bull; Countdown to Auspicious Poruwa
+              </p>
+              <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                <div class="rounded-xl bg-royalMaroon text-templeIvory py-3 px-1.5 border-2 border-templeBrass shadow">
+                  <span id="cd-days" class="block font-abhaya text-2xl sm:text-3xl font-extrabold text-antiqueGold">00</span>
+                  <span class="text-xs text-templeIvory/90">දින</span>
+                </div>
+                <div class="rounded-xl bg-royalMaroon text-templeIvory py-3 px-1.5 border-2 border-templeBrass shadow">
+                  <span id="cd-hours" class="block font-abhaya text-2xl sm:text-3xl font-extrabold text-antiqueGold">00</span>
+                  <span class="text-xs text-templeIvory/90">පැය</span>
+                </div>
+                <div class="rounded-xl bg-royalMaroon text-templeIvory py-3 px-1.5 border-2 border-templeBrass shadow">
+                  <span id="cd-mins" class="block font-abhaya text-2xl sm:text-3xl font-extrabold text-antiqueGold">00</span>
+                  <span class="text-xs text-templeIvory/90">මිනිත්තු</span>
+                </div>
+                <div class="rounded-xl bg-royalMaroon text-templeIvory py-3 px-1.5 border-2 border-templeBrass shadow">
+                  <span id="cd-secs" class="block font-abhaya text-2xl sm:text-3xl font-extrabold text-antiqueGold">00</span>
+                  <span class="text-xs text-templeIvory/90">තත්පර</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. THE BRIDE & GROOM — මනාලිය සහ මනාලයා (#couple)                 -->
+    <!-- =================================================================== -->
+    <section id="couple" class="py-14 sm:py-20 px-4 sm:px-8 max-w-5xl mx-auto">
+      <div class="text-center cultural-reveal">
+        <p class="text-xs sm:text-sm font-bold text-crimsonHeritage">
+          දෙමාපිය ආශිර්වාදයෙන් යුග දිවියට පා තබන
+        </p>
+        <h2 class="font-abhaya text-3xl sm:text-5xl font-extrabold text-royalMaroon mt-1">
+          මනාලිය සහ මනාලයා
+        </h2>
+        <p class="font-editorial italic text-lg sm:text-xl text-templeBrass font-semibold">
+          The Bride &amp; Groom
+        </p>
+
+        <div class="flex items-center justify-center gap-3 mt-4">
+          <span class="h-[1px] w-16 bg-templeBrass"></span>
+          <span class="w-2.5 h-2.5 rotate-45 bg-royalMaroon border border-templeBrass"></span>
+          <span class="h-[1px] w-16 bg-templeBrass"></span>
+        </div>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        <!-- The Bride Card with Traditional Arched Portrait Frame -->
+        <article class="heritage-card rounded-3xl p-6 sm:p-8 text-center cultural-reveal">
+          <div class="relative w-44 h-52 sm:w-52 sm:h-60 mx-auto rounded-t-full rounded-b-2xl p-2 bg-gradient-to-b from-templeBrass via-antiqueGold to-royalMaroon shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=800&q=85"
+              onerror="this.src='https://placehold.co/600x720/F3E8D2/5B0E14?text=%E0%B6%9A%E0%B7%8F%E0%B7%80%E0%B7%92%E0%B6%B1%E0%B7%8A%E0%B6%AF%E0%B7%92'"
+              alt="මනාලිය - කාවින්දි තෙන්නකෝන්"
+              class="w-full h-full rounded-t-full rounded-b-xl object-cover object-top border-2 border-templeIvory"
+            />
+          </div>
+
+          <span class="inline-block mt-5 px-4 py-1 rounded-full bg-rawSilk border border-templeBrass text-xs font-bold text-crimsonHeritage">
+            මනාලිය &bull; The Bride
+          </span>
+
+          <h3 class="font-abhaya text-3xl sm:text-4xl font-extrabold text-royalMaroon mt-3">
+            කාවින්දි තෙන්නකෝන්
+          </h3>
+          <p class="font-editorial italic text-lg font-semibold text-sandalwood">
+            Kavindi Thennakoon
+          </p>
+
+          <div class="mt-4 pt-4 border-t border-templeBrass/40 text-xs sm:text-sm space-y-1">
+            <p class="font-semibold text-sandalwood">
+              මහනුවර පදිංචි තෙන්නකෝන් මහතා සහ මහත්මියගේ දයාබර දියණියයි
+            </p>
+            <p class="font-editorial italic text-base text-sandalwoodMuted">
+              Daughter of Mr. &amp; Mrs. Thennakoon &bull; Kandy, Sri Lanka
+            </p>
+          </div>
+        </article>
+
+        <!-- The Groom Card with Traditional Arched Portrait Frame -->
+        <article class="heritage-card rounded-3xl p-6 sm:p-8 text-center cultural-reveal">
+          <div class="relative w-44 h-52 sm:w-52 sm:h-60 mx-auto rounded-t-full rounded-b-2xl p-2 bg-gradient-to-b from-templeBrass via-antiqueGold to-royalMaroon shadow-lg">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=85"
+              onerror="this.src='https://placehold.co/600x720/F3E8D2/5B0E14?text=%E0%B6%B0%E0%B6%B1%E0%B7%94%E0%B6%9A'"
+              alt="මනාලයා - ධනුක දිසානායක"
+              class="w-full h-full rounded-t-full rounded-b-xl object-cover object-top border-2 border-templeIvory"
+            />
+          </div>
+
+          <span class="inline-block mt-5 px-4 py-1 rounded-full bg-rawSilk border border-templeBrass text-xs font-bold text-crimsonHeritage">
+            මනාලයා &bull; The Groom
+          </span>
+
+          <h3 class="font-abhaya text-3xl sm:text-4xl font-extrabold text-royalMaroon mt-3">
+            ධනුක දිසානායක
+          </h3>
+          <p class="font-editorial italic text-lg font-semibold text-sandalwood">
+            Dhanuka Dissanayake
+          </p>
+
+          <div class="mt-4 pt-4 border-t border-templeBrass/40 text-xs sm:text-sm space-y-1">
+            <p class="font-semibold text-sandalwood">
+              මහනුවර පදිංචි දිසානායක මහතා සහ මහත්මියගේ දයාබර පුතණුවන්ය
+            </p>
+            <p class="font-editorial italic text-base text-sandalwoodMuted">
+              Son of Mr. &amp; Mrs. Dissanayake &bull; Kandy, Sri Lanka
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. AUSPICIOUS NEKATH & CEREMONIES — මංගල චාරිත්‍ර (#events)         -->
+    <!-- =================================================================== -->
+    <section id="events" class="py-14 sm:py-20 px-4 sm:px-8 bg-rawSilk/75 border-y-2 border-templeBrass/50">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center cultural-reveal">
+          <p class="text-xs sm:text-sm font-bold text-crimsonHeritage">
+            සුබ නැකැත් සහ මංගල චාරිත්‍ර පෙළගැස්ම
+          </p>
+          <h2 class="font-abhaya text-3xl sm:text-5xl font-extrabold text-royalMaroon mt-1">
+            මංගල චාරිත්‍ර සහ සුබ නැකැත්
+          </h2>
+          <p class="font-editorial italic text-lg sm:text-xl text-templeBrass font-semibold">
+            Auspicious Nekath &amp; Wedding Ceremonies &bull; 20 November 2026
+          </p>
+        </div>
+
+        <!-- Traditional Liya Vela Vertical Timeline -->
+        <div class="relative mt-12 pl-8 sm:pl-12 space-y-7 before:content-[''] before:absolute before:left-3.5 sm:before:left-5 before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-royalMaroon before:via-templeBrass to-royalMaroon">
+
+          <!-- Event 1: Arrival & Welcome -->
+          <div class="relative heritage-card rounded-2xl p-6 sm:p-7 cultural-reveal">
+            <span class="absolute -left-[25px] sm:-left-[34px] top-7 w-4 h-4 rounded-full bg-royalMaroon border-2 border-antiqueGold shadow"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-4 py-1 rounded-full bg-royalMaroon text-antiqueGold text-xs font-bold">
+                පෙ.ව. 09:00 &bull; 9:00 AM
+              </span>
+              <span class="text-xs font-bold text-crimsonHeritage">පළමු චාරිත්‍රය</span>
+            </div>
+            <h3 class="font-abhaya text-2xl sm:text-3xl font-extrabold text-royalMaroon mt-3">
+              මනාල යුවළ පිළිගැනීම
+            </h3>
+            <p class="font-editorial italic text-base font-semibold text-sandalwood">
+              Traditional Arrival &amp; Ceremonial Welcome
+            </p>
+            <p class="text-xs sm:text-sm text-sandalwoodMuted mt-2">
+              උඩරට වෙස් නැටුම් සහ මඟුල් බෙර වාදන මධ්‍යයේ පිළිගැනීම &bull; The Grand Kandyan Hotel, Kandy
+            </p>
+          </div>
+
+          <!-- Event 2: Auspicious Poruwa Ceremony -->
+          <div class="relative heritage-card rounded-2xl p-6 sm:p-7 border-2 border-royalMaroon cultural-reveal">
+            <span class="absolute -left-[25px] sm:-left-[34px] top-7 w-4 h-4 rounded-full bg-templeBrass border-2 border-royalMaroon shadow"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-4 py-1 rounded-full bg-templeBrass text-royalMaroon text-xs font-extrabold">
+                පෙ.ව. 09:20 &bull; 9:20 AM (සුබ නැකත)
+              </span>
+              <span class="text-xs font-extrabold text-royalMaroon">ප්‍රධාන සුබ නැකත</span>
+            </div>
+            <h3 class="font-abhaya text-2xl sm:text-3xl font-extrabold text-royalMaroon mt-3">
+              සුබ නැකතින් පෝරුවේ චාරිත්‍ර
+            </h3>
+            <p class="font-editorial italic text-base font-semibold text-sandalwood">
+              Auspicious Traditional Poruwa Ceremony
+            </p>
+            <p class="text-xs sm:text-sm text-sandalwoodMuted mt-2">
+              ජයමංගල ගාථා සහ අෂ්ටක ආශිර්වාද මධ්‍යයේ සුබ නැකතින් පෝරුවට නැංවීම &bull; Royal Ballroom, The Grand Kandyan
+            </p>
+          </div>
+
+          <!-- Event 3: Wedding Banquet -->
+          <div class="relative heritage-card rounded-2xl p-6 sm:p-7 cultural-reveal">
+            <span class="absolute -left-[25px] sm:-left-[34px] top-7 w-4 h-4 rounded-full bg-royalMaroon border-2 border-antiqueGold shadow"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-4 py-1 rounded-full bg-royalMaroon text-antiqueGold text-xs font-bold">
+                ප.ව. 12:30 &bull; 12:30 PM
+              </span>
+              <span class="text-xs font-bold text-crimsonHeritage">භෝජන සංග්‍රහය</span>
+            </div>
+            <h3 class="font-abhaya text-2xl sm:text-3xl font-extrabold text-royalMaroon mt-3">
+              මංගල දිවා භෝජනය
+            </h3>
+            <p class="font-editorial italic text-base font-semibold text-sandalwood">
+              Royal Wedding Lunch Banquet
+            </p>
+            <p class="text-xs sm:text-sm text-sandalwoodMuted mt-2">
+              The Grand Kandyan Hotel, Kandy
+            </p>
+          </div>
+
+          <!-- Event 4: Going Away -->
+          <div class="relative heritage-card rounded-2xl p-6 sm:p-7 cultural-reveal">
+            <span class="absolute -left-[25px] sm:-left-[34px] top-7 w-4 h-4 rounded-full bg-royalMaroon border-2 border-antiqueGold shadow"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-4 py-1 rounded-full bg-royalMaroon text-antiqueGold text-xs font-bold">
+                ප.ව. 03:30 &bull; 3:30 PM
+              </span>
+              <span class="text-xs font-bold text-crimsonHeritage">සමුගැනීම</span>
+            </div>
+            <h3 class="font-abhaya text-2xl sm:text-3xl font-extrabold text-royalMaroon mt-3">
+              පිටත්ව යාම
+            </h3>
+            <p class="font-editorial italic text-base font-semibold text-sandalwood">
+              Ceremonial Going Away
+            </p>
+            <p class="text-xs sm:text-sm text-sandalwoodMuted mt-2">
+              The Grand Kandyan Hotel, Kandy
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. THE VENUE & DIRECTIONS — මංගල උත්සව ශාලාව (#venue)               -->
+    <!-- =================================================================== -->
+    <section id="venue" class="py-14 sm:py-20 px-4 sm:px-8 max-w-5xl mx-auto">
+      <div class="text-center cultural-reveal">
+        <p class="text-xs sm:text-sm font-bold text-crimsonHeritage">
+          මංගල උත්සවය පැවැත්වෙන ස්ථානය
+        </p>
+        <h2 class="font-abhaya text-3xl sm:text-5xl font-extrabold text-royalMaroon mt-1">
+          මංගල උත්සව ශාලාව
+        </h2>
+        <p class="font-editorial italic text-lg sm:text-xl text-templeBrass font-semibold">
+          The Grand Kandyan Hotel &bull; Kandy
+        </p>
+      </div>
+
+      <div class="mt-10 heritage-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 cultural-reveal">
+        <div class="lg:col-span-6 relative min-h-[280px] sm:min-h-[360px]">
+          <img
+            src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=85"
+            onerror="this.src='https://placehold.co/1000x800/F3E8D2/5B0E14?text=THE+GRAND+KANDYAN+HOTEL'"
+            alt="The Grand Kandyan Hotel Kandy"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-royalMaroon/90 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-5 right-5 text-templeIvory">
+            <p class="font-abhaya text-2xl font-bold">ද ග්‍රෑන්ඩ් කැන්ඩියන් හෝටලය</p>
+            <p class="font-editorial italic text-sm text-antiqueGold">89/10 Lady Gordon's Drive, Kandy, Sri Lanka</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="font-abhaya text-2xl font-bold text-royalMaroon">
+              ගමන් මාර්ගය සහ දින දර්ශනය
+            </h3>
+            <p class="text-xs text-sandalwoodMuted mt-1">
+              89/10 Lady Gordon's Drive, Kandy 20000, Sri Lanka
+            </p>
+
+            <div class="mt-4 w-full h-48 rounded-2xl overflow-hidden border border-templeBrass">
+              <iframe
+                title="The Grand Kandyan Hotel Map"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=The+Grand+Kandyan+Hotel,+Kandy&output=embed"
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a
+              href="https://maps.google.com/?q=The+Grand+Kandyan+Hotel,+Kandy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3 px-4 rounded-full bg-royalMaroon text-antiqueGold border border-templeBrass text-xs font-bold text-center hover:bg-crimsonHeritage transition shadow"
+            >
+              Google Maps මාර්ගය ↗
+            </a>
+            <button
+              onclick="downloadCalendarEvent()"
+              class="py-3 px-4 rounded-full bg-rawSilk border border-templeBrass text-royalMaroon text-xs font-bold hover:bg-templeBrass/20 transition cursor-pointer"
+            >
+              දින දර්ශනයට එක් කරන්න (.ics)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. TRADITIONAL GUEST PASS & QR — ආරාධනා පත්‍රය                      -->
+    <!-- =================================================================== -->
+    <section class="py-10 px-4 sm:px-8 max-w-xl mx-auto cultural-reveal">
+      <div class="heritage-card rounded-3xl p-6 sm:p-8 text-center">
+        <span class="text-xs font-bold text-crimsonHeritage">
+          ඔබගේ පෞද්ගලික ආරාධනා පත්‍රය &bull; Personal Invitation Pass
+        </span>
+        <h3 class="font-abhaya text-3xl font-extrabold text-royalMaroon mt-1">
+          ආරාධනා පත්‍ර QR කේතය
+        </h3>
+
+        <div class="mt-5 inline-block p-3.5 rounded-2xl bg-[#FFFDF9] border-2 border-templeBrass shadow-md">
+          <img
+            id="qr-code-img"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&color=5B0E14&bgcolor=FFFDF9&data=https://wedding-invite.web.app"
+            onerror="this.src='https://placehold.co/180x180/FFFDF9/5B0E14?text=QR+PASS'"
+            alt="Guest QR Pass"
+            class="w-36 h-36"
+          />
+        </div>
+
+        <p id="qr-guest-caption" class="font-abhaya text-xl font-bold text-royalMaroon mt-3">
+          කසුන් අයියා (Kasun Aiya) — අමුත්තන් 01
+        </p>
+
+        <div class="mt-5 grid grid-cols-2 gap-3">
+          <button
+            onclick="copyInvitationLink()"
+            class="py-3 px-4 rounded-full bg-rawSilk border border-templeBrass text-royalMaroon text-xs font-bold hover:bg-templeBrass/20 transition cursor-pointer"
+          >
+            Link පිටපත් කරන්න
+          </button>
+          <button
+            onclick="shareInvitationWhatsApp()"
+            class="py-3 px-4 rounded-full bg-royalMaroon text-antiqueGold border border-templeBrass text-xs font-bold hover:bg-crimsonHeritage transition cursor-pointer"
+          >
+            WhatsApp බෙදාගන්න
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. RSVP VIA WHATSAPP — පැමිණීම තහවුරු කිරීම (#rsvp)                -->
+    <!-- =================================================================== -->
+    <section id="rsvp" class="py-14 sm:py-20 px-4 sm:px-8 max-w-xl mx-auto cultural-reveal">
+      <div class="text-center">
+        <p class="text-xs sm:text-sm font-bold text-crimsonHeritage">
+          2026 ඔක්තෝබර් 30 දිනට පෙර දැනුම් දෙන්න &bull; Kindly Respond by 30 Oct 2026
+        </p>
+        <h2 class="font-abhaya text-3xl sm:text-5xl font-extrabold text-royalMaroon mt-1">
+          පැමිණීම තහවුරු කරන්න
+        </h2>
+        <p class="font-editorial italic text-lg sm:text-xl text-templeBrass font-semibold">
+          Will You Join Us? (RSVP via WhatsApp)
+        </p>
+      </div>
+
+      <form onsubmit="handleWhatsAppRSVP(event)" class="mt-8 heritage-card rounded-3xl p-6 sm:p-8 space-y-5">
+        <div>
+          <label for="rsvp-guest-name" class="block text-xs font-bold text-royalMaroon mb-1.5">
+            ඔබගේ නම / Your Name
+          </label>
+          <input
+            id="rsvp-guest-name"
+            type="text"
+            required
+            value="කසුන් අයියා (Kasun Aiya)"
+            class="w-full px-4 py-3 rounded-xl bg-templeIvory border border-templeBrass text-sandalwood text-sm focus:outline-none focus:border-royalMaroon"
+          />
+        </div>
+
+        <div>
+          <span class="block text-xs font-bold text-royalMaroon mb-1.5">
+            සහභාගීත්වය / Attendance
+          </span>
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              id="btn-accept"
+              onclick="setAttendance('සතුටින් සහභාගී වෙමි (Joyfully Accept)')"
+              class="py-3 px-3 rounded-xl bg-royalMaroon text-antiqueGold border border-templeBrass text-xs font-bold transition cursor-pointer"
+            >
+              සතුටින් සහභාගී වෙමි
+            </button>
+            <button
+              type="button"
+              id="btn-decline"
+              onclick="setAttendance('සහභාගී වීමට නොහැක (Regretfully Decline)')"
+              class="py-3 px-3 rounded-xl bg-rawSilk border border-templeBrass/60 text-sandalwood text-xs font-semibold hover:border-royalMaroon transition cursor-pointer"
+            >
+              සහභාගී වීමට නොහැක
+            </button>
+          </div>
+        </div>
+
+        <div id="guest-stepper-wrap">
+          <span class="block text-xs font-bold text-royalMaroon mb-1.5">
+            පැමිණෙන අමුත්තන් ගණන / Number of Guests
+          </span>
+          <div class="flex items-center justify-between px-4 py-2 rounded-xl bg-templeIvory border border-templeBrass">
+            <button
+              type="button"
+              onclick="adjustGuests(-1)"
+              class="w-9 h-9 rounded-lg bg-rawSilk border border-templeBrass text-royalMaroon font-bold text-lg hover:bg-royalMaroon hover:text-antiqueGold transition cursor-pointer"
+            >
+              −
+            </button>
+            <span id="rsvp-guest-count-label" class="font-abhaya text-xl font-bold text-royalMaroon">
+              අමුත්තන් 01 (1 Guest)
+            </span>
+            <button
+              type="button"
+              onclick="adjustGuests(1)"
+              class="w-9 h-9 rounded-lg bg-rawSilk border border-templeBrass text-royalMaroon font-bold text-lg hover:bg-royalMaroon hover:text-antiqueGold transition cursor-pointer"
+            >
+              +
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="rsvp-wishes-input" class="block text-xs font-bold text-royalMaroon mb-1.5">
+            නව යුවළට ඔබගේ සුබ පැතුම් (විකල්ප) / Blessings for the Couple
+          </label>
+          <textarea
+            id="rsvp-wishes-input"
+            rows="3"
+            placeholder="කාවින්දි සහ ධනුකට සුබ මංගලම්..."
+            class="w-full px-4 py-3 rounded-xl bg-templeIvory border border-templeBrass text-sandalwood text-sm focus:outline-none focus:border-royalMaroon"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          class="royal-brass-btn w-full py-3.5 px-6 rounded-full text-antiqueGold font-abhaya text-base sm:text-lg font-bold tracking-wide cursor-pointer"
+        >
+          WhatsApp හරහා පණිවිඩය යවන්න &bull; Send RSVP
+        </button>
+      </form>
+
+      <!-- Family Contact Cards -->
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-center">
+        <a href="tel:+94768425900" class="heritage-card rounded-2xl p-4 hover:border-royalMaroon transition">
+          <span class="text-xs font-bold text-crimsonHeritage block">මනාලියගේ පාර්ශවය (Bride's Family)</span>
+          <span class="font-abhaya text-lg font-extrabold text-royalMaroon mt-1 block">+94 76 842 5900</span>
+        </a>
+        <a href="tel:+94760845825" class="heritage-card rounded-2xl p-4 hover:border-royalMaroon transition">
+          <span class="text-xs font-bold text-crimsonHeritage block">මනාලයාගේ පාර්ශවය (Groom's Family)</span>
+          <span class="font-abhaya text-lg font-extrabold text-royalMaroon mt-1 block">+94 76 084 5825</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Traditional Royal Maroon Cultural Footer -->
+    <footer class="mt-10 bg-royalMaroon text-templeIvory py-10 px-4 text-center border-t-2 border-templeBrass">
+      <p class="font-abhaya text-base text-antiqueGold">ස්තූතියි &bull; Thank You</p>
+      <h3 class="font-abhaya text-3xl sm:text-4xl font-extrabold text-templeIvory mt-1">
+        කාවින්දි සහ ධනුක
+      </h3>
+      <p class="font-editorial italic text-base text-antiqueGold mt-1">
+        Kavindi &amp; Dhanuka &bull; 20 November 2026 &bull; Kandy
+      </p>
+    </footer>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 8. FLOATING CULTURAL BOTTOM NAVIGATION BAR                            -->
+  <!-- ===================================================================== -->
+  <nav aria-label="Bottom Navigation" class="fixed bottom-3.5 inset-x-0 z-40 flex justify-center px-3 pointer-events-none">
+    <div class="pointer-events-auto bg-templeIvory/95 backdrop-blur-md border-2 border-templeBrass rounded-full p-1.5 shadow-[0_10px_28px_rgba(91,14,20,0.2)] flex items-center gap-1">
+      <a href="#invite" data-section="invite" class="nav-pill px-3 sm:px-4 py-2 rounded-full text-xs font-bold bg-royalMaroon text-antiqueGold transition">
+        ආරාධනය
+      </a>
+      <a href="#couple" data-section="couple" class="nav-pill px-3 sm:px-4 py-2 rounded-full text-xs font-semibold text-sandalwood hover:text-royalMaroon transition">
+        යුවළ
+      </a>
+      <a href="#events" data-section="events" class="nav-pill px-3 sm:px-4 py-2 rounded-full text-xs font-semibold text-sandalwood hover:text-royalMaroon transition">
+        චාරිත්‍ර
+      </a>
+      <a href="#venue" data-section="venue" class="nav-pill px-3 sm:px-4 py-2 rounded-full text-xs font-semibold text-sandalwood hover:text-royalMaroon transition">
+        ස්ථානය
+      </a>
+      <a href="#rsvp" data-section="rsvp" class="nav-pill px-3 sm:px-4 py-2 rounded-full text-xs font-semibold text-sandalwood hover:text-royalMaroon transition">
+        RSVP
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- HOST GUEST LINK GENERATOR MODAL                                       -->
+  <!-- ===================================================================== -->
+  <div id="host-link-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-royalMaroon/75 backdrop-blur-sm p-4">
+    <div class="heritage-card rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between border-b border-templeBrass/40 pb-3.5">
+        <div>
+          <span class="text-xs font-bold text-crimsonHeritage">ආරාධිතයන් සඳහා</span>
+          <h3 class="font-abhaya text-2xl font-extrabold text-royalMaroon">පෞද්ගලික Link සාදන්න</h3>
+        </div>
+        <button onclick="closeHostModal()" class="w-8 h-8 rounded-full bg-rawSilk border border-templeBrass text-royalMaroon font-bold text-xs cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-royalMaroon mb-1">
+            අමුත්තාගේ නම (උදා: කසුන් අයියා / Kasun Aiya)
+          </label>
+          <input
+            id="host-input-name"
+            type="text"
+            class="w-full px-4 py-2.5 rounded-xl bg-templeIvory border border-templeBrass text-sm text-sandalwood focus:outline-none focus:border-royalMaroon"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-royalMaroon mb-1">
+            ආරාධිත අමුත්තන් ගණන
+          </label>
+          <input
+            id="host-input-count"
+            type="number"
+            min="1"
+            max="15"
+            value="1"
+            class="w-full px-4 py-2.5 rounded-xl bg-templeIvory border border-templeBrass text-sm text-sandalwood focus:outline-none focus:border-royalMaroon"
+          />
+        </div>
+
+        <div class="p-3 rounded-xl bg-rawSilk border border-templeBrass/60">
+          <span class="text-xs font-bold text-crimsonHeritage block mb-1">සැකසූ Link එක:</span>
+          <p id="host-generated-url" class="text-xs text-sandalwood break-all"></p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <button
+            onclick="applyHostGuestPreview()"
+            class="py-3 px-4 rounded-full bg-royalMaroon text-antiqueGold border border-templeBrass text-xs font-bold hover:bg-crimsonHeritage transition cursor-pointer"
+          >
+            පරීක්ෂා කරන්න
+          </button>
+          <button
+            onclick="copyHostGuestUrl()"
+            class="py-3 px-4 rounded-full bg-rawSilk border border-templeBrass text-royalMaroon text-xs font-bold hover:bg-templeBrass/20 transition cursor-pointer"
+          >
+            Link පිටපත් කරන්න
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOAST MESSAGE BOX                                                     -->
+  <!-- ===================================================================== -->
+  <div id="cultural-toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-royalMaroon text-antiqueGold border border-templeBrass text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Link පිටපත් කරගන්නා ලදී!
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    const RSVP_WHATSAPP_NUMBER = '94768425900';
+    const WEDDING_DATE_ISO = '2026-11-20T09:20:00+05:30';
+    const SECRET_ADMIN_KEY = 'kavindi2026';
+
+    let isAdminMode = false;
+    let currentGuestName = 'කසුන් අයියා (Kasun Aiya)';
+    let currentGuestCount = 1;
+    let rsvpGuestCount = 1;
+    let attendanceChoice = 'සතුටින් සහභාගී වෙමි (Joyfully Accept)';
+
+    // Web Audio API Traditional Sri Lankan Acoustic Flute & Chime Melody
+    let audioCtx = null;
+    let chimeInterval = null;
+    let isMusicPlaying = false;
+
+    // Page-wide Flower Shower (මල් වැස්ස) Canvas State
+    let pageFlowerPetals = [];
+
+    function initPageFlowerShower() {
+      const canvas = document.createElement('canvas');
+      canvas.id = 'page-flower-shower-canvas';
+      canvas.className = 'fixed inset-0 w-full h-full z-30 pointer-events-none';
+      document.body.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const petalPalette = [
+        { fill: 'rgba(255, 252, 244, 0.88)', stroke: 'rgba(197, 147, 62, 0.45)' }, // Jasmine / Temple flower white
+        { fill: 'rgba(232, 162, 177, 0.78)', stroke: 'rgba(184, 93, 111, 0.45)' }, // Soft lotus pink
+        { fill: 'rgba(247, 214, 142, 0.82)', stroke: 'rgba(197, 147, 62, 0.5)' }   // Golden temple petal
+      ];
+
+      const count = Math.min(34, Math.floor(window.innerWidth / 34));
+      pageFlowerPetals = Array.from({ length: count }, () => {
+        const tone = petalPalette[Math.floor(Math.random() * petalPalette.length)];
+        return {
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: Math.random() * 6 + 4.5,
+          vy: Math.random() * 0.65 + 0.35,
+          vx: (Math.random() - 0.5) * 0.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.02,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: Math.random() * 0.015 + 0.012,
+          fill: tone.fill,
+          stroke: tone.stroke
+        };
+      });
+
+      function drawShower() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pageFlowerPetals.forEach((p) => {
+          p.sway += p.swaySpeed;
+          p.x += p.vx + Math.sin(p.sway) * 0.45;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          if (p.y > canvas.height + 16) {
+            p.y = -16;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x > canvas.width + 20) {
+            p.x = -20;
+          } else if (p.x < -20) {
+            p.x = canvas.width + 20;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.quadraticCurveTo(p.size * 0.72, 0, 0, p.size);
+          ctx.quadraticCurveTo(-p.size * 0.72, 0, 0, -p.size);
+          ctx.fillStyle = p.fill;
+          ctx.strokeStyle = p.stroke;
+          ctx.lineWidth = 0.8;
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.restore();
+        });
+
+        requestAnimationFrame(drawShower);
+      }
+
+      drawShower();
+    }
+
+    // 1. Read URL Parameters (?g=GuestName&c=Count & ?admin=kavindi2026)
+    function loadGuestFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const g = params.get('g');
+      const c = params.get('c');
+      const adminParam = params.get('admin');
+
+      if (adminParam === SECRET_ADMIN_KEY) {
+        isAdminMode = true;
+        const hostBtn = document.getElementById('host-link-btn');
+        if (hostBtn) {
+          hostBtn.classList.remove('hidden');
+          hostBtn.classList.add('flex');
+        }
+      }
+
+      if (g && g.trim()) {
+        currentGuestName = g.trim();
+      }
+      if (c && !isNaN(parseInt(c, 10))) {
+        currentGuestCount = Math.max(1, Math.min(20, parseInt(c, 10)));
+      }
+      rsvpGuestCount = currentGuestCount;
+      syncGuestUI();
+    }
+
+    function buildPersonalUrl(name, count) {
+      // Strip all existing query params (including ?admin=kavindi2026) so guest links stay clean
+      const urlObj = new URL(window.location.href);
+      urlObj.search = '';
+      urlObj.searchParams.set('g', name);
+      urlObj.searchParams.set('c', String(count));
+      return urlObj.toString();
+    }
+
+    function syncGuestUI() {
+      const padded = String(currentGuestCount).padStart(2, '0');
+      const engLabel = currentGuestCount === 1 ? '1 Guest' : `${currentGuestCount} Guests`;
+
+      // Gate Cover
+      document.getElementById('gate-guest-name').textContent = currentGuestName;
+      document.getElementById('gate-guest-badge').textContent = `අමුත්තන් ${padded}`;
+
+      // Hero Section
+      document.getElementById('hero-guest-name').textContent = currentGuestName;
+      document.getElementById('hero-guest-count').textContent =
+        `ආරාධනය අමුත්තන් ${padded} සඳහායි • Invitation for ${engLabel}`;
+
+      // QR Pass
+      const personalUrl = buildPersonalUrl(currentGuestName, currentGuestCount);
+      document.getElementById('qr-code-img').src =
+        `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=5B0E14&bgcolor=FFFDF9&data=${encodeURIComponent(personalUrl)}`;
+      document.getElementById('qr-guest-caption').textContent =
+        `${currentGuestName} — අමුත්තන් ${padded}`;
+
+      // RSVP Form
+      document.getElementById('rsvp-guest-name').value = currentGuestName;
+      rsvpGuestCount = currentGuestCount;
+      refreshRsvpStepperLabel();
+    }
+
+    // 2. Gentle Floating Jasmine / Araliya Petals on Sunlit Silk Opening Gate
+    let petals = [];
+
+    function initJasminePetals() {
+      const canvas = document.getElementById('jasmine-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const count = Math.min(28, Math.floor(window.innerWidth / 38));
+      petals = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 6 + 5,
+        vy: Math.random() * 0.45 + 0.25,
+        vx: (Math.random() - 0.5) * 0.4,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.015,
+        sway: Math.random() * Math.PI * 2
+      }));
+
+      function draw() {
+        const gate = document.getElementById('ceremonial-gate');
+        if (!gate || gate.style.display === 'none') return;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        petals.forEach((p) => {
+          p.sway += 0.02;
+          p.x += p.vx + Math.sin(p.sway) * 0.35;
+          p.y += p.vy;
+          p.rot += p.vRot;
+
+          if (p.y > canvas.height + 15) {
+            p.y = -15;
+            p.x = Math.random() * canvas.width;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+
+          // Draw soft ivory-gold jasmine/temple flower petal
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.quadraticCurveTo(p.size * 0.7, 0, 0, p.size);
+          ctx.quadraticCurveTo(-p.size * 0.7, 0, 0, -p.size);
+          ctx.fillStyle = 'rgba(255, 253, 245, 0.85)';
+          ctx.strokeStyle = 'rgba(197, 147, 62, 0.45)';
+          ctx.lineWidth = 0.8;
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.restore();
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      draw();
+    }
+
+    // 3. Light Traditional Brass Lamp & Smoothly Part Raw-Silk Curtains
+    function openCeremonialInvitation() {
+      const gate = document.getElementById('ceremonial-gate');
+      if (gate.classList.contains('gate-opened')) return;
+
+      const lampSvg = document.getElementById('gate-pahana-svg');
+      if (lampSvg) lampSvg.classList.add('lamp-ignited');
+
+      startTraditionalMusic();
+
+      setTimeout(() => {
+        gate.classList.add('gate-opened');
+      }, 320);
+
+      setTimeout(() => {
+        gate.style.display = 'none';
+      }, 1650);
+    }
+
+    // 4. Soft Traditional Sri Lankan Acoustic Flute & Pentatonic Chimes (Web Audio API)
+    function playFluteChime(freq, duration = 2.8) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const harmonic = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      harmonic.type = 'triangle';
+      harmonic.frequency.setValueAtTime(freq * 2, now);
+
+      const harmonicGain = audioCtx.createGain();
+      harmonicGain.gain.setValueAtTime(0.08, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.035, now + 0.18);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      harmonic.connect(harmonicGain);
+      harmonicGain.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      harmonic.start(now);
+      osc.stop(now + duration + 0.1);
+      harmonic.stop(now + duration + 0.1);
+    }
+
+    function startTraditionalMusic() {
+      if (isMusicPlaying) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        // Traditional Sri Lankan / Bhupali Pentatonic Notes (Sa, Re, Ga, Pa, Dha, Sa')
+        const melody = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 440.00, 392.00, 329.63, 293.66];
+        let step = 0;
+
+        playFluteChime(melody[0], 3.0);
+        chimeInterval = setInterval(() => {
+          if (isMusicPlaying) {
+            step = (step + 1) % melody.length;
+            playFluteChime(melody[step], 2.8);
+          }
+        }, 1750);
+
+        isMusicPlaying = true;
+        updateMusicButtonUI(true);
+      } catch (err) {
+        console.warn('Audio skipped:', err);
+      }
+    }
+
+    function toggleTraditionalMusic() {
+      if (!isMusicPlaying) {
+        startTraditionalMusic();
+        showToast('මංගල සංගීතය වාදනය වේ');
+      } else {
+        isMusicPlaying = false;
+        clearInterval(chimeInterval);
+        if (audioCtx && audioCtx.state === 'running') {
+          audioCtx.suspend();
+        }
+        updateMusicButtonUI(false);
+        showToast('සංගීතය නිහඬ කරන ලදී');
+      }
+    }
+
+    function updateMusicButtonUI(active) {
+      const bars = document.getElementById('music-bars');
+      if (active) {
+        bars.classList.add('music-active');
+      } else {
+        bars.classList.remove('music-active');
+      }
+    }
+
+    // 5. Countdown Timer
+    function updateCountdown() {
+      const target = new Date(WEDDING_DATE_ISO).getTime();
+      const diff = Math.max(0, target - Date.now());
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / 1000 / 60) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // 6. Calendar Download (.ics)
+    function downloadCalendarEvent() {
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Kavindi & Dhanuka Wedding//EN',
+        'BEGIN:VEVENT',
+        'DTSTART:20261120T033000Z',
+        'DTEND:20261120T103000Z',
+        'SUMMARY:කාවින්දි සහ ධනුක විවාහ මංගල්‍යය | Kavindi & Dhanuka Wedding',
+        'DESCRIPTION:පෝරුවේ චාරිත්‍ර (9:20 AM) සහ මංගල දිවා භෝජනය (12:30 PM) - The Grand Kandyan Hotel, Kandy.',
+        'LOCATION:The Grand Kandyan Hotel, 89/10 Lady Gordons Drive, Kandy, Sri Lanka',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'Kavindi-Dhanuka-Wedding-2026.ics');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast('දින දර්ශනයට එක් කරගන්නා ලදී!');
+    }
+
+    // 7. Copy & Share Invitation
+    function copyInvitationLink() {
+      const url = buildPersonalUrl(currentGuestName, currentGuestCount);
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('ආරාධනා Link එක පිටපත් කරගන්නා ලදී!');
+    }
+
+    function shareInvitationWhatsApp() {
+      const url = buildPersonalUrl(currentGuestName, currentGuestCount);
+      const message =
+        `ආයුබෝවන් ${currentGuestName},\n\n` +
+        `2026 නොවැම්බර් 20 වන දින මහනුවර The Grand Kandyan හෝටලයේදී පැවැත්වෙන කාවින්දි සහ ධනුකගේ විවාහ මංගල්‍යයට ඔබට සාදරයෙන් ආරාධනා කරමු.\n\n` +
+        `ඔබගේ පෞද්ගලික මංගල ආරාධනා පත්‍රය මෙතැනින් විවෘත කරන්න:\n${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // 8. RSVP Form Handlers
+    function setAttendance(status) {
+      attendanceChoice = status;
+      const acceptBtn = document.getElementById('btn-accept');
+      const declineBtn = document.getElementById('btn-decline');
+      const stepperWrap = document.getElementById('guest-stepper-wrap');
+
+      if (status.includes('Joyfully')) {
+        acceptBtn.className = 'py-3 px-3 rounded-xl bg-royalMaroon text-antiqueGold border border-templeBrass text-xs font-bold transition cursor-pointer';
+        declineBtn.className = 'py-3 px-3 rounded-xl bg-rawSilk border border-templeBrass/60 text-sandalwood text-xs font-semibold hover:border-royalMaroon transition cursor-pointer';
+        stepperWrap.style.display = 'block';
+      } else {
+        declineBtn.className = 'py-3 px-3 rounded-xl bg-royalMaroon text-antiqueGold border border-templeBrass text-xs font-bold transition cursor-pointer';
+        acceptBtn.className = 'py-3 px-3 rounded-xl bg-rawSilk border border-templeBrass/60 text-sandalwood text-xs font-semibold hover:border-royalMaroon transition cursor-pointer';
+        stepperWrap.style.display = 'none';
+      }
+    }
+
+    function adjustGuests(delta) {
+      rsvpGuestCount = Math.max(1, Math.min(15, rsvpGuestCount + delta));
+      refreshRsvpStepperLabel();
+    }
+
+    function refreshRsvpStepperLabel() {
+      const padded = String(rsvpGuestCount).padStart(2, '0');
+      const eng = rsvpGuestCount === 1 ? '1 Guest' : `${rsvpGuestCount} Guests`;
+      document.getElementById('rsvp-guest-count-label').textContent = `අමුත්තන් ${padded} (${eng})`;
+    }
+
+    function handleWhatsAppRSVP(event) {
+      event.preventDefault();
+      const nameVal = document.getElementById('rsvp-guest-name').value.trim() || currentGuestName;
+      const wishesVal = document.getElementById('rsvp-wishes-input').value.trim();
+
+      let text = `*මංගල ආරාධනා පිළිතුර (RSVP) — කාවින්දි සහ ධනුක*\n`;
+      text += `• *නම (Guest):* ${nameVal}\n`;
+      text += `• *තීරණය (Status):* ${attendanceChoice}\n`;
+      if (attendanceChoice.includes('Joyfully')) {
+        text += `• *අමුත්තන් ගණන:* ${rsvpGuestCount}\n`;
+      }
+      if (wishesVal) {
+        text += `• *සුබ පැතුම:* ${wishesVal}\n`;
+      }
+
+      showToast('WhatsApp වෙත යොමු කෙරේ...');
+      window.open(`https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+    // 9. Host Guest Link Generator Modal (Restricted to Secret Admin Mode)
+    function openHostModal() {
+      if (!isAdminMode) return;
+      document.getElementById('host-input-name').value = currentGuestName;
+      document.getElementById('host-input-count').value = currentGuestCount;
+      refreshHostUrlPreview();
+      const modal = document.getElementById('host-link-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHostModal() {
+      const modal = document.getElementById('host-link-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function refreshHostUrlPreview() {
+      const name = document.getElementById('host-input-name').value.trim() || 'Guest';
+      const count = document.getElementById('host-input-count').value || '1';
+      document.getElementById('host-generated-url').textContent = buildPersonalUrl(name, count);
+    }
+
+    document.getElementById('host-input-name').addEventListener('input', refreshHostUrlPreview);
+    document.getElementById('host-input-count').addEventListener('input', refreshHostUrlPreview);
+
+    function applyHostGuestPreview() {
+      currentGuestName = document.getElementById('host-input-name').value.trim() || 'Guest';
+      currentGuestCount = Math.max(1, parseInt(document.getElementById('host-input-count').value, 10) || 1);
+      syncGuestUI();
+      closeHostModal();
+      showToast(`${currentGuestName} සඳහා ආරාධනාව යාවත්කාලීන විය!`);
+    }
+
+    function copyHostGuestUrl() {
+      applyHostGuestPreview();
+      copyInvitationLink();
+    }
+
+    // 10. Scroll Reveal & Bottom Nav Highlight
+    function initScrollObservers() {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      document.querySelectorAll('.cultural-reveal').forEach((el) => revealObserver.observe(el));
+
+      const sections = ['invite', 'couple', 'events', 'venue', 'rsvp'];
+      const pills = document.querySelectorAll('.nav-pill');
+
+      window.addEventListener('scroll', () => {
+        let activeId = 'invite';
+        for (const id of sections) {
+          const sec = document.getElementById(id);
+          if (sec && window.scrollY >= sec.offsetTop - 260) {
+            activeId = id;
+          }
+        }
+        pills.forEach((pill) => {
+          if (pill.dataset.section === activeId) {
+            pill.className = 'nav-pill px-3 sm:px-4 py-2 rounded-full text-xs font-bold bg-royalMaroon text-antiqueGold transition';
+          } else {
+            pill.className = 'nav-pill px-3 sm:px-4 py-2 rounded-full text-xs font-semibold text-sandalwood hover:text-royalMaroon transition';
+          }
+        });
+      });
+    }
+
+    // Toast Notification
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById('cultural-toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2600);
+    }
+
+    // Initialize on Window Load
+    window.onload = function () {
+      loadGuestFromURL();
+      initJasminePetals();
+      initPageFlowerShower();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      initScrollObservers();
+    };
+  </script>
+</body>
+</html>

@@ -363,11 +363,9 @@
   <!-- FLOATING TOP CONTROLS: HOST LINK GENERATOR (LEFT) & MUSIC (RIGHT)     -->
   <!-- ===================================================================== -->
   <header class="fixed top-0 inset-x-0 z-40 pointer-events-none px-3 sm:px-7 py-3.5 flex items-center justify-between">
-    <!-- Hidden by default; revealed only when secret ?admin=kavindi2026 parameter is present -->
     <button
-      id="host-link-btn"
       onclick="openHostModal()"
-      class="hidden pointer-events-auto bg-royalMaroon text-antiqueGold border border-templeBrass px-4 py-2 rounded-full shadow-md items-center gap-2 text-xs font-semibold hover:bg-crimsonHeritage transition cursor-pointer"
+      class="pointer-events-auto bg-royalMaroon text-antiqueGold border border-templeBrass px-4 py-2 rounded-full shadow-md flex items-center gap-2 text-xs font-semibold hover:bg-crimsonHeritage transition cursor-pointer"
     >
       <span class="w-2 h-2 rounded-full bg-antiqueGold"></span>
       <span>ආරාධිත Link සාදන්න</span>
@@ -377,7 +375,7 @@
       id="music-toggle-btn"
       onclick="toggleTraditionalMusic()"
       aria-label="Toggle Traditional Music"
-      class="ml-auto pointer-events-auto bg-templeIvory/95 text-royalMaroon border border-templeBrass px-4 py-2 rounded-full shadow-md flex items-center gap-2.5 text-xs font-bold hover:bg-rawSilk transition cursor-pointer"
+      class="pointer-events-auto bg-templeIvory/95 text-royalMaroon border border-templeBrass px-4 py-2 rounded-full shadow-md flex items-center gap-2.5 text-xs font-bold hover:bg-rawSilk transition cursor-pointer"
     >
       <span class="hidden sm:inline">මංගල සංගීතය</span>
       <div id="music-bars" class="flex items-end gap-[2.5px] h-3.5">
@@ -1045,9 +1043,7 @@
   <script>
     const RSVP_WHATSAPP_NUMBER = '94768425900';
     const WEDDING_DATE_ISO = '2026-11-20T09:20:00+05:30';
-    const SECRET_ADMIN_KEY = 'kavindi2026';
 
-    let isAdminMode = false;
     let currentGuestName = 'කසුන් අයියා (Kasun Aiya)';
     let currentGuestCount = 1;
     let rsvpGuestCount = 1;
@@ -1142,21 +1138,11 @@
       drawShower();
     }
 
-    // 1. Read URL Parameters (?g=GuestName&c=Count & ?admin=kavindi2026)
+    // 1. Read URL Parameters (?g=GuestName&c=Count)
     function loadGuestFromURL() {
       const params = new URLSearchParams(window.location.search);
       const g = params.get('g');
       const c = params.get('c');
-      const adminParam = params.get('admin');
-
-      if (adminParam === SECRET_ADMIN_KEY) {
-        isAdminMode = true;
-        const hostBtn = document.getElementById('host-link-btn');
-        if (hostBtn) {
-          hostBtn.classList.remove('hidden');
-          hostBtn.classList.add('flex');
-        }
-      }
 
       if (g && g.trim()) {
         currentGuestName = g.trim();
@@ -1169,12 +1155,8 @@
     }
 
     function buildPersonalUrl(name, count) {
-      // Strip all existing query params (including ?admin=kavindi2026) so guest links stay clean
-      const urlObj = new URL(window.location.href);
-      urlObj.search = '';
-      urlObj.searchParams.set('g', name);
-      urlObj.searchParams.set('c', String(count));
-      return urlObj.toString();
+      const cleanBase = window.location.href.split('?')[0];
+      return `${cleanBase}?g=${encodeURIComponent(name)}&c=${encodeURIComponent(count)}`;
     }
 
     function syncGuestUI() {
@@ -1485,9 +1467,9 @@
       showToast('WhatsApp වෙත යොමු කෙරේ...');
       window.open(`https://wa.me/${RSVP_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     }
-    // 9. Host Guest Link Generator Modal (Restricted to Secret Admin Mode)
+
+    // 9. Host Guest Link Generator Modal
     function openHostModal() {
-      if (!isAdminMode) return;
       document.getElementById('host-input-name').value = currentGuestName;
       document.getElementById('host-input-count').value = currentGuestCount;
       refreshHostUrlPreview();
